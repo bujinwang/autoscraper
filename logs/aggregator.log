@@ -1,0 +1,36 @@
+{"level":"info","message":"Starting proxy discovery and testing...","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Fetching proxies from FreeProxyList.net...","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Fetching proxies from ProxyScrape...","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Found 300 proxies from FreeProxyList.net","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Found 1 proxies from ProxyScrape","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Total unique proxies found: 301","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Testing 301 proxies...","service":"used-car-aggregator","timestamp":"2025-08-13 16:05:38"}
+{"level":"info","message":"Found 120 working proxies out of 301","service":"used-car-aggregator","timestamp":"2025-08-13 16:10:53"}
+{"level":"info","message":"Saved 120 working proxies to working_proxies.txt","service":"used-car-aggregator","timestamp":"2025-08-13 16:10:53"}
+{"level":"info","message":"Starting proxy discovery and testing...","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Fetching proxies from FreeProxyList.net...","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Fetching proxies from ProxyScrape...","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Found 300 proxies from FreeProxyList.net","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Found 1 proxies from ProxyScrape","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Total unique proxies found: 301","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Testing 301 proxies...","service":"used-car-aggregator","timestamp":"2025-08-13 20:37:50"}
+{"level":"info","message":"Found 133 working proxies out of 301","service":"used-car-aggregator","timestamp":"2025-08-13 20:42:56"}
+{"level":"info","message":"Saved 133 working proxies to working_proxies.txt","service":"used-car-aggregator","timestamp":"2025-08-13 20:42:56"}
+{"level":"info","message":"Starting proxy discovery and testing...","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Fetching proxies from FreeProxyList.net...","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Fetching proxies from ProxyScrape...","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Found 300 proxies from FreeProxyList.net","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Found 1 proxies from ProxyScrape","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Total unique proxies found: 301","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Testing 301 proxies...","service":"used-car-aggregator","timestamp":"2025-08-13 21:27:29"}
+{"level":"info","message":"Found 111 working proxies out of 301","service":"used-car-aggregator","timestamp":"2025-08-13 21:32:43"}
+{"level":"info","message":"Saved 111 working proxies to working_proxies.txt","service":"used-car-aggregator","timestamp":"2025-08-13 21:32:43"}
+{"level":"info","message":"Starting proxy discovery and testing...","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Fetching proxies from FreeProxyList.net...","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Fetching proxies from ProxyScrape...","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Found 300 proxies from FreeProxyList.net","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Found 1 proxies from ProxyScrape","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Total unique proxies found: 301","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Testing 301 proxies...","service":"used-car-aggregator","timestamp":"2025-08-13 22:07:41"}
+{"level":"info","message":"Found 146 working proxies out of 301","service":"used-car-aggregator","timestamp":"2025-08-13 22:13:01"}
+{"level":"info","message":"Saved 146 working proxies to working_proxies.txt","service":"used-car-aggregator","timestamp":"2025-08-13 22:13:01"}
