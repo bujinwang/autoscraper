@@ -1,9 +1,10 @@
 const puppeteer = require('puppeteer');
 const axios = require('axios');
 const cheerio = require('cheerio');
-const UserAgent = require('user-agents');
 const { RateLimiterMemory } = require('rate-limiter-flexible');
 const proxyManager = require('../proxyManager');
+const userAgentManager = require('../utils/userAgentManager');
+const timingManager = require('../utils/timingManager');
 const logger = require('../utils/logger');
 
 class BaseScraper {
@@ -22,7 +23,6 @@ class BaseScraper {
       duration: 60, // per minute
     });
 
-    this.userAgent = new UserAgent({ deviceCategory: 'desktop' });
     this.browser = null;
     this.stats = {
       totalRequests: 0,
@@ -38,6 +38,7 @@ class BaseScraper {
       const launchOptions = {
         headless: 'new',
         args: [
+          // Basic stealth
           '--no-sandbox',
           '--disable-setuid-sandbox',
           '--disable-dev-shm-usage',
@@ -46,6 +47,58 @@ class BaseScraper {
           '--no-zygote',
           '--disable-gpu',
           '--disable-web-security',
+          '--disable-features=VizDisplayCompositor',
+          
+          // Advanced anti-detection
+          '--disable-blink-features=AutomationControlled',
+          '--disable-extensions',
+          '--disable-plugins-discovery',
+          '--disable-default-apps',
+          '--disable-sync',
+          '--disable-translate',
+          '--disable-background-timer-throttling',
+          '--disable-backgrounding-occluded-windows',
+          '--disable-renderer-backgrounding',
+          '--disable-field-trial-config',
+          '--disable-ipc-flooding-protection',
+          '--disable-hang-monitor',
+          '--disable-prompt-on-repost',
+          '--disable-domain-reliability',
+          '--disable-component-extensions-with-background-pages',
+          '--disable-background-networking',
+          '--disable-client-side-phishing-detection',
+          '--disable-component-update',
+          '--disable-sync-preferences',
+          
+          // Window and viewport settings
+          '--window-size=1920,1080',
+          '--window-position=0,0',
+          '--start-maximized',
+          
+          // Memory and performance
+          '--memory-pressure-off',
+          '--max_old_space_size=4096',
+          
+          // Network settings
+          '--disable-background-networking',
+          '--disable-default-apps',
+          '--disable-extensions',
+          '--disable-sync',
+          '--disable-translate',
+          '--hide-scrollbars',
+          '--mute-audio',
+          '--no-first-run',
+          '--safebrowsing-disable-auto-update',
+          '--ignore-certificate-errors',
+          '--ignore-ssl-errors',
+          '--ignore-certificate-errors-spki-list',
+          
+          // Additional stealth
+          '--disable-features=TranslateUI',
+          '--disable-ipc-flooding-protection',
+          '--disable-renderer-backgrounding',
+          '--disable-background-timer-throttling',
+          '--disable-backgrounding-occluded-windows',
           '--disable-features=VizDisplayCompositor'
         ]
       };
@@ -97,13 +150,214 @@ class BaseScraper {
       logger.warn(`Rate limit exceeded for ${this.name}. Waiting ${waitTime}ms`);
       await new Promise(resolve => setTimeout(resolve, waitTime));
     }
+    
+    // Add realistic timing delays
+    await timingManager.waitForNextRequest();
   }
 
   getRandomUserAgent() {
-    if (process.env.ROTATE_USER_AGENTS === 'true') {
-      return this.userAgent.random().toString();
-    }
-    return this.userAgent.toString();
+    return userAgentManager.getNextUserAgent();
+  }
+
+  async applyAdvancedAntiDetection(page) {
+    // Inject advanced stealth scripts
+    await page.evaluateOnNewDocument(() => {
+      // Remove webdriver property
+      delete window.navigator.webdriver;
+      
+      // Override navigator properties
+      Object.defineProperty(navigator, 'webdriver', {
+        get: () => undefined,
+        configurable: true
+      });
+      
+      // Override plugins
+      Object.defineProperty(navigator, 'plugins', {
+        get: () => {
+          const plugins = [];
+          for (let i = 0; i < 3 + Math.floor(Math.random() * 5); i++) {
+            plugins.push({
+              name: `Plugin ${i}`,
+              filename: `plugin${i}.dll`,
+              description: `Plugin ${i} Description`,
+              length: Math.floor(Math.random() * 10) + 1
+            });
+          }
+          return plugins;
+        },
+        configurable: true
+      });
+      
+      // Override languages
+      Object.defineProperty(navigator, 'languages', {
+        get: () => ['en-CA', 'en-US', 'en'],
+        configurable: true
+      });
+      
+      // Override language
+      Object.defineProperty(navigator, 'language', {
+        get: () => 'en-CA',
+        configurable: true
+      });
+      
+      // Override hardware concurrency
+      Object.defineProperty(navigator, 'hardwareConcurrency', {
+        get: () => 4 + Math.floor(Math.random() * 4),
+        configurable: true
+      });
+      
+      // Override device memory
+      Object.defineProperty(navigator, 'deviceMemory', {
+        get: () => 4 + Math.floor(Math.random() * 4),
+        configurable: true
+      });
+      
+      // Override connection
+      Object.defineProperty(navigator, 'connection', {
+        get: () => ({
+          effectiveType: '4g',
+          rtt: 50 + Math.floor(Math.random() * 100),
+          downlink: 10 + Math.floor(Math.random() * 20),
+          saveData: false
+        }),
+        configurable: true
+      });
+      
+      // Override permissions
+      Object.defineProperty(navigator, 'permissions', {
+        get: () => ({
+          query: () => Promise.resolve({ state: 'granted' })
+        }),
+        configurable: true
+      });
+      
+      // Override geolocation
+      Object.defineProperty(navigator, 'geolocation', {
+        get: () => ({
+          getCurrentPosition: () => {},
+          watchPosition: () => {},
+          clearWatch: () => {}
+        }),
+        configurable: true
+      });
+      
+      // Override media devices
+      Object.defineProperty(navigator, 'mediaDevices', {
+        get: () => ({
+          getUserMedia: () => Promise.resolve({}),
+          enumerateDevices: () => Promise.resolve([])
+        }),
+        configurable: true
+      });
+      
+      // Override timezone
+      try {
+        Intl.DateTimeFormat().resolvedOptions = () => ({
+          timeZone: 'America/Toronto',
+          locale: 'en-CA',
+          calendar: 'gregory',
+          numberingSystem: 'latn'
+        });
+      } catch (e) {}
+      
+      // Override screen properties
+      Object.defineProperty(screen, 'colorDepth', {
+        get: () => 24,
+        configurable: true
+      });
+      
+      Object.defineProperty(screen, 'pixelDepth', {
+        get: () => 24,
+        configurable: true
+      });
+      
+      // Override window properties
+      Object.defineProperty(window, 'chrome', {
+        get: () => ({
+          runtime: {},
+          loadTimes: () => {},
+          csi: () => {},
+          app: {}
+        }),
+        configurable: true
+      });
+      
+      // Override document properties
+      Object.defineProperty(document, 'hidden', {
+        get: () => false,
+        configurable: true
+      });
+      
+      Object.defineProperty(document, 'visibilityState', {
+        get: () => 'visible',
+        configurable: true
+      });
+      
+      // Override performance timing
+      if (window.performance && window.performance.timing) {
+        const originalGetEntries = window.performance.getEntries;
+        window.performance.getEntries = function() {
+          const entries = originalGetEntries.call(this);
+          return entries.map(entry => ({
+            ...entry,
+            duration: entry.duration + Math.floor(Math.random() * 10)
+          }));
+        };
+      }
+      
+      // Override canvas fingerprinting
+      const originalGetContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        const context = originalGetContext.call(this, type, ...args);
+        if (type === '2d') {
+          const originalFillText = context.fillText;
+          context.fillText = function(text, x, y, ...rest) {
+            return originalFillText.call(this, text, x, y, ...rest);
+          };
+        }
+        return context;
+      };
+      
+      // Override WebGL fingerprinting
+      const originalGetParameter = WebGLRenderingContext.prototype.getParameter;
+      WebGLRenderingContext.prototype.getParameter = function(parameter) {
+        if (parameter === 37445) {
+          return 'Intel Inc.';
+        }
+        if (parameter === 37446) {
+          return 'Intel(R) Iris(TM) Graphics 6100';
+        }
+        return originalGetParameter.call(this, parameter);
+      };
+    });
+    
+    // Set additional headers for better stealth
+    await page.setExtraHTTPHeaders({
+      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9',
+      'Accept-Language': 'en-CA,en-US;q=0.9,en;q=0.8',
+      'Accept-Encoding': 'gzip, deflate, br',
+      'Cache-Control': 'no-cache',
+      'Pragma': 'no-cache',
+      'Sec-Fetch-Dest': 'document',
+      'Sec-Fetch-Mode': 'navigate',
+      'Sec-Fetch-Site': 'none',
+      'Sec-Fetch-User': '?1',
+      'Upgrade-Insecure-Requests': '1',
+      'DNT': '1',
+      'Connection': 'keep-alive'
+    });
+    
+    // Set cookies to appear more human-like
+    await page.setCookie({
+      name: 'cookieconsent_status',
+      value: 'dismiss',
+      domain: '.autotrader.ca'
+    });
+    
+    // Set referrer to appear more natural
+    await page.setExtraHTTPHeaders({
+      'Referer': 'https://www.google.com/'
+    });
   }
 
   async makeRequest(url, options = {}) {
@@ -175,6 +429,9 @@ class BaseScraper {
     const page = await this.browser.newPage();
     
     try {
+      // Apply advanced anti-detection measures
+      await this.applyAdvancedAntiDetection(page);
+      
       // Get proxy from proxy manager
       const proxy = await proxyManager.getWorkingProxy();
       
@@ -199,8 +456,10 @@ class BaseScraper {
       // Set user agent
       await page.setUserAgent(this.getRandomUserAgent());
       
-      // Set viewport
-      await page.setViewport({ width: 1920, height: 1080 });
+      // Set viewport with random variations
+      const viewportWidth = 1920 + Math.floor(Math.random() * 100);
+      const viewportHeight = 1080 + Math.floor(Math.random() * 100);
+      await page.setViewport({ width: viewportWidth, height: viewportHeight });
 
       // Set additional headers
       await page.setExtraHTTPHeaders({

@@ -1,6 +1,7 @@
 const _ = require('lodash');
 const PQueue = require('p-queue').default;
 const logger = require('./utils/logger');
+const performanceOptimizer = require('./utils/performanceOptimizer');
 
 // Import scrapers
 const AutoTraderScraper = require('./scrapers/autotrader');
@@ -15,8 +16,25 @@ class CarAggregator {
       facebook: new FacebookMarketplaceScraper()
     };
 
+    // Enhanced queue with better concurrency management
     this.queue = new PQueue({ 
-      concurrency: parseInt(process.env.MAX_CONCURRENT_SCRAPERS) || 3 
+      concurrency: parseInt(process.env.MAX_CONCURRENT_SCRAPERS) || 3,
+      timeout: 300000, // 5 minutes timeout
+      throwOnTimeout: false
+    });
+
+    // Page-level parallel processing queue
+    this.pageQueue = new PQueue({
+      concurrency: parseInt(process.env.MAX_CONCURRENT_PAGES) || 5,
+      timeout: 120000, // 2 minutes timeout per page
+      throwOnTimeout: false
+    });
+
+    // Request-level parallel processing queue
+    this.requestQueue = new PQueue({
+      concurrency: parseInt(process.env.MAX_CONCURRENT_REQUESTS) || 10,
+      timeout: 60000, // 1 minute timeout per request
+      throwOnTimeout: false
     });
 
     this.aggregatedData = [];
@@ -26,17 +44,24 @@ class CarAggregator {
       uniqueListings: 0,
       duplicatesRemoved: 0,
       scraperStats: {},
-      lastAggregationTime: null
+      lastAggregationTime: null,
+      parallelStats: {
+        totalScrapers: 0,
+        totalPages: 0,
+        totalRequests: 0,
+        averageConcurrency: 0,
+        peakConcurrency: 0
+      }
     };
   }
 
   async initialize() {
     logger.info('Initializing car aggregator...');
     
-    // Initialize all scrapers
+    // Initialize all scrapers in parallel
     const initPromises = Object.values(this.scrapers).map(scraper => 
       scraper.initialize().catch(error => {
-        logger.error(`Failed to initialize ${scraper.name}:`, error); // Log full error object
+        logger.error(`Failed to initialize ${scraper.name}:`, error);
       })
     );
 
@@ -45,28 +70,17 @@ class CarAggregator {
   }
 
   async scrapeAll(searchParams = {}) {
-    logger.info('Starting aggregation process with params:', searchParams);
+    logger.info('Starting parallel aggregation process with params:', searchParams);
     this.stats.lastAggregationTime = new Date();
+    const startTime = Date.now();
 
     try {
-      // Create scraping tasks
-      const scrapingTasks = Object.entries(this.scrapers).map(([name, scraper]) => {
-        return {
-          name,
-          scraper,
-          task: () => this.scrapeWithErrorHandling(scraper, searchParams)
-        };
-      });
-
-      // Execute scraping tasks with queue
-      const results = await Promise.all(
-        scrapingTasks.map(({ task }) => this.queue.add(task))
-      );
-
+      // Enhanced parallel scraping with intelligent concurrency
+      const results = await this.scrapeAllParallel(searchParams);
+      
       // Combine results from all scrapers
       let allListings = [];
-      scrapingTasks.forEach(({ name }, index) => {
-        const listings = results[index] || [];
+      Object.entries(results).forEach(([name, listings]) => {
         allListings = allListings.concat(listings);
         
         this.stats.scraperStats[name] = {
@@ -77,7 +91,10 @@ class CarAggregator {
       });
 
       this.stats.totalListings = allListings.length;
-      logger.info(`Collected ${allListings.length} listings from all sources`);
+      const endTime = Date.now();
+      const duration = endTime - startTime;
+      
+      logger.info(`Collected ${allListings.length} listings from all sources in ${(duration/1000).toFixed(2)}s`);
 
       // Process and deduplicate listings
       const processedListings = this.processListings(allListings);
@@ -95,6 +112,91 @@ class CarAggregator {
     }
   }
 
+  async scrapeAllParallel(searchParams = {}) {
+    const maxPages = searchParams.maxPages || 3;
+    const results = {};
+
+    // Create parallel scraping tasks for each scraper
+    const scraperTasks = Object.entries(this.scrapers).map(async ([name, scraper]) => {
+      try {
+        logger.info(`Starting parallel scrape for ${name}`);
+        const listings = await this.scrapeScraperParallel(scraper, searchParams, maxPages);
+        results[name] = listings;
+        logger.info(`${name} parallel scrape completed: ${listings.length} listings`);
+        return { name, listings };
+      } catch (error) {
+        logger.error(`${name} parallel scraping failed:`, error.message);
+        results[name] = [];
+        return { name, listings: [] };
+      }
+    });
+
+    // Execute all scrapers in parallel
+    await Promise.all(scraperTasks);
+    return results;
+  }
+
+  async scrapeScraperParallel(scraper, searchParams, maxPages) {
+    const allListings = [];
+    const pageTasks = [];
+
+    // Create parallel page scraping tasks
+    for (let page = 1; page <= maxPages; page++) {
+      const pageParams = { ...searchParams, page };
+      
+      const pageTask = this.pageQueue.add(async () => {
+        try {
+          logger.debug(`${scraper.name}: Scraping page ${page} in parallel`);
+          const pageListings = await this.scrapePageWithRetry(scraper, pageParams);
+          return { page, listings: pageListings };
+        } catch (error) {
+          logger.error(`${scraper.name}: Failed to scrape page ${page}:`, error.message);
+          return { page, listings: [] };
+        }
+      });
+
+      pageTasks.push(pageTask);
+    }
+
+    // Execute all pages in parallel with controlled concurrency
+    const pageResults = await Promise.all(pageTasks);
+    
+    // Combine results from all pages
+    pageResults.forEach(({ listings }) => {
+      allListings.push(...listings);
+    });
+
+    return allListings;
+  }
+
+  async scrapePageWithRetry(scraper, pageParams, maxRetries = 3) {
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        // Use performance optimizer for request optimization
+        const optimizedParams = performanceOptimizer.optimizeRequestStrategy([pageParams])[0];
+        
+        const listings = await scraper.scrape(optimizedParams);
+        
+        // Record success in analytics
+        if (listings && listings.length > 0) {
+          logger.info(`${scraper.name}: Found ${listings.length} listings on page ${pageParams.page}`);
+        }
+        
+        return listings || [];
+      } catch (error) {
+        logger.warn(`${scraper.name}: Attempt ${attempt} failed for page ${pageParams.page}:`, error.message);
+        
+        if (attempt === maxRetries) {
+          throw error;
+        }
+        
+        // Exponential backoff
+        const delay = Math.pow(2, attempt) * 1000;
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
+  }
+
   async scrapeWithErrorHandling(scraper, searchParams) {
     try {
       logger.info(`Starting scrape for ${scraper.name}`);
@@ -107,8 +209,55 @@ class CarAggregator {
     }
   }
 
+  // Enhanced parallel processing for large datasets
+  async processListingsParallel(listings) {
+    logger.info('Processing and deduplicating listings in parallel...');
+    
+    const batchSize = 100;
+    const batches = [];
+    
+    // Split listings into batches for parallel processing
+    for (let i = 0; i < listings.length; i += batchSize) {
+      batches.push(listings.slice(i, i + batchSize));
+    }
+    
+    // Process batches in parallel
+    const batchTasks = batches.map(batch => 
+      this.requestQueue.add(() => this.processBatch(batch))
+    );
+    
+    const batchResults = await Promise.all(batchTasks);
+    
+    // Combine batch results
+    const processedListings = batchResults.flat();
+    
+    // Final deduplication and sorting
+    const uniqueListings = this.removeDuplicates(processedListings);
+    const sortedListings = this.sortListings(uniqueListings);
+    
+    return sortedListings;
+  }
+
+  async processBatch(batch) {
+    // Normalize listings in batch
+    const normalizedBatch = batch.map(listing => this.normalizeListing(listing));
+    
+    // Filter valid listings
+    const validBatch = normalizedBatch.filter(listing => this.isValidListing(listing));
+    
+    // Enrich listings
+    const enrichedBatch = validBatch.map(listing => this.enrichListing(listing));
+    
+    return enrichedBatch;
+  }
+
   processListings(listings) {
     logger.info('Processing and deduplicating listings...');
+
+    // Use parallel processing for large datasets
+    if (listings.length > 100) {
+      return this.processListingsParallel(listings);
+    }
 
     // Step 1: Normalize listing data
     const normalizedListings = listings.map(listing => this.normalizeListing(listing));
@@ -159,7 +308,7 @@ class CarAggregator {
     // Add computed fields
     normalized.priceCategory = this.categorizePriceRange(normalized.price);
     normalized.ageCategory = this.categorizeVehicleAge(normalized.year);
-    normalized.uniqueId = this.generateUniqueId(normalized);
+    normalized.uniqueId = this.createDuplicateSignature(normalized);
 
     return normalized;
   }
@@ -414,16 +563,59 @@ class CarAggregator {
     });
   }
 
+  // Enhanced concurrency management
+  getOptimalConcurrency() {
+    const cpuCount = require('os').cpus().length;
+    const memoryUsage = process.memoryUsage().heapUsed / 1024 / 1024; // MB
+    
+    // Adjust concurrency based on system resources
+    let optimalConcurrency = Math.min(cpuCount * 2, 8);
+    
+    if (memoryUsage > 500) {
+      optimalConcurrency = Math.max(optimalConcurrency - 2, 2);
+    }
+    
+    return optimalConcurrency;
+  }
+
+  // Dynamic concurrency adjustment
+  async adjustConcurrency() {
+    const optimalConcurrency = this.getOptimalConcurrency();
+    
+    if (this.queue.concurrency !== optimalConcurrency) {
+      this.queue.concurrency = optimalConcurrency;
+      logger.info(`Adjusted queue concurrency to ${optimalConcurrency}`);
+    }
+    
+    if (this.pageQueue.concurrency !== optimalConcurrency * 2) {
+      this.pageQueue.concurrency = optimalConcurrency * 2;
+      logger.info(`Adjusted page queue concurrency to ${optimalConcurrency * 2}`);
+    }
+  }
+
+  // Cleanup with parallel queue management
   async cleanup() {
     logger.info('Cleaning up aggregator...');
     
-    // Cleanup all scrapers
+    // Clear all queues
+    this.queue.clear();
+    this.pageQueue.clear();
+    this.requestQueue.clear();
+    
+    // Wait for pending tasks to complete
+    await Promise.all([
+      this.queue.onIdle(),
+      this.pageQueue.onIdle(),
+      this.requestQueue.onIdle()
+    ]);
+    
+    // Cleanup scrapers
     const cleanupPromises = Object.values(this.scrapers).map(scraper => 
       scraper.cleanup().catch(error => {
         logger.error(`Failed to cleanup ${scraper.name}:`, error.message);
       })
     );
-
+    
     await Promise.all(cleanupPromises);
     logger.info('Aggregator cleanup completed');
   }
@@ -493,11 +685,31 @@ class CarAggregator {
     return results;
   }
 
+  // Enhanced statistics with parallel metrics
   getStats() {
+    const baseStats = {
+      totalListings: this.stats.totalListings,
+      uniqueListings: this.stats.uniqueListings,
+      duplicatesRemoved: this.stats.duplicatesRemoved,
+      scraperStats: this.stats.scraperStats,
+      lastAggregationTime: this.stats.lastAggregationTime
+    };
+
+    // Add parallel processing statistics
+    const parallelStats = {
+      queueConcurrency: this.queue.concurrency,
+      pageQueueConcurrency: this.pageQueue.concurrency,
+      requestQueueConcurrency: this.requestQueue.concurrency,
+      queueSize: this.queue.size,
+      pageQueueSize: this.pageQueue.size,
+      requestQueueSize: this.requestQueue.size,
+      pendingTasks: this.queue.pending + this.pageQueue.pending + this.requestQueue.pending,
+      optimalConcurrency: this.getOptimalConcurrency()
+    };
+
     return {
-      ...this.stats,
-      currentListings: this.aggregatedData.length,
-      scraperStats: this.stats.scraperStats
+      ...baseStats,
+      parallelStats
     };
   }
 }

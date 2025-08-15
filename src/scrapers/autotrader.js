@@ -46,7 +46,7 @@ class AutoTraderScraper extends BaseScraper {
     this.updateLastScrapeTime();
   
     const allListings = [];
-    const maxPages = searchParams.maxPages || 5;
+    const maxPages = searchParams.maxPages || 3; // Reduced to avoid detection
   
     try {
       for (let page = 1; page <= maxPages; page++) {
@@ -56,54 +56,149 @@ class AutoTraderScraper extends BaseScraper {
         logger.debug(`${this.name}: Scraping page ${page}: ${searchUrl}`);
         
         try {
-          // Enhanced browser options to bypass bot detection
-          // In the scrape method, add residential proxy specific options
+          // Enhanced browser options with advanced stealth
           const html = await this.makeRequestWithBrowser(searchUrl, {
-            waitForSelector: '.result-item, .listing-item, [data-testid="listing-card"], .search-result',
+            waitForSelector: '.result-item, .listing-item, [data-testid="listing-card"], .search-result, .vehicle-card, article',
+            timeout: 60000, // Increased timeout for Incapsula challenges
             
-            // Enhanced stealth for residential proxies
+            // Advanced stealth configuration with enhanced human behavior
             evaluate: async () => {
-              // Remove webdriver properties
+              // Additional stealth overrides
               delete window.navigator.webdriver;
               
-              // Override navigator properties to look more residential
+              // Override additional properties for better stealth
               Object.defineProperty(navigator, 'webdriver', {
                 get: () => undefined,
-              });
-              
-              // Simulate Canadian user behavior
-              Object.defineProperty(navigator, 'language', {
-                get: () => 'en-CA',
+                configurable: true
               });
               
               Object.defineProperty(navigator, 'languages', {
                 get: () => ['en-CA', 'en-US', 'en'],
+                configurable: true
               });
               
-              // Set Canadian timezone
+              Object.defineProperty(navigator, 'language', {
+                get: () => 'en-CA',
+                configurable: true
+              });
+              
+              // Enhanced plugin simulation
+              Object.defineProperty(navigator, 'plugins', {
+                get: () => {
+                  const plugins = [
+                    { name: 'Chrome PDF Plugin', filename: 'internal-pdf-viewer', description: 'Portable Document Format' },
+                    { name: 'Chrome PDF Viewer', filename: 'mhjfbmdgcfjbbpaeojofohoefgiehjai', description: '' },
+                    { name: 'Native Client', filename: 'internal-nacl-plugin', description: '' }
+                  ];
+                  return plugins;
+                },
+                configurable: true
+              });
+              
+              // Set Canadian timezone with more detail
               try {
                 Intl.DateTimeFormat().resolvedOptions = () => ({
-                  timeZone: 'America/Toronto'
+                  timeZone: 'America/Toronto',
+                  locale: 'en-CA',
+                  calendar: 'gregory',
+                  numberingSystem: 'latn'
                 });
               } catch (e) {}
               
-              // Simulate realistic browsing
-              const scrollDelay = Math.random() * 2000 + 1000; // 1-3 seconds
-              window.scrollTo(0, document.body.scrollHeight / 3);
-              await new Promise(resolve => setTimeout(resolve, scrollDelay));
+              // Enhanced human behavior simulation
+              const simulateAdvancedHumanBehavior = async () => {
+                // Random mouse movements with more realistic patterns
+                const mouseMovements = [
+                  { x: 100, y: 200 },
+                  { x: 300, y: 150 },
+                  { x: 500, y: 300 },
+                  { x: 800, y: 250 },
+                  { x: 1200, y: 400 }
+                ];
+                
+                for (let i = 0; i < mouseMovements.length; i++) {
+                  const movement = mouseMovements[i];
+                  const event = new MouseEvent('mousemove', {
+                    clientX: movement.x + Math.random() * 50,
+                    clientY: movement.y + Math.random() * 50,
+                    bubbles: true
+                  });
+                  document.dispatchEvent(event);
+                  await new Promise(resolve => setTimeout(resolve, Math.random() * 800 + 200));
+                }
+                
+                // Realistic scrolling with pauses and direction changes
+                const scrollPattern = [
+                  { y: window.innerHeight * 0.2, delay: 1200, behavior: 'smooth' },
+                  { y: window.innerHeight * 0.4, delay: 1800, behavior: 'smooth' },
+                  { y: window.innerHeight * 0.6, delay: 2200, behavior: 'smooth' },
+                  { y: window.innerHeight * 0.8, delay: 1600, behavior: 'smooth' },
+                  { y: window.innerHeight, delay: 1400, behavior: 'smooth' },
+                  { y: window.innerHeight * 0.7, delay: 2000, behavior: 'smooth' },
+                  { y: window.innerHeight * 0.3, delay: 1800, behavior: 'smooth' },
+                  { y: 0, delay: 2500, behavior: 'smooth' }
+                ];
+                
+                for (const step of scrollPattern) {
+                  window.scrollTo({
+                    top: step.y,
+                    behavior: step.behavior
+                  });
+                  await new Promise(resolve => setTimeout(resolve, step.delay + Math.random() * 1000));
+                  
+                  // Occasionally pause to simulate reading
+                  if (Math.random() > 0.7) {
+                    await new Promise(resolve => setTimeout(resolve, 2000 + Math.random() * 3000));
+                  }
+                }
+                
+                // Simulate clicking on random elements (but not actually clicking)
+                const clickableElements = document.querySelectorAll('a, button, [role="button"]');
+                if (clickableElements.length > 0) {
+                  const randomElement = clickableElements[Math.floor(Math.random() * clickableElements.length)];
+                  const rect = randomElement.getBoundingClientRect();
+                  const clickEvent = new MouseEvent('mouseenter', {
+                    clientX: rect.left + rect.width / 2,
+                    clientY: rect.top + rect.height / 2,
+                    bubbles: true
+                  });
+                  randomElement.dispatchEvent(clickEvent);
+                  await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 1000));
+                }
+              };
               
-              window.scrollTo(0, document.body.scrollHeight / 2);
-              await new Promise(resolve => setTimeout(resolve, scrollDelay));
+              await simulateAdvancedHumanBehavior();
               
-              window.scrollTo(0, document.body.scrollHeight);
-              await new Promise(resolve => setTimeout(resolve, scrollDelay));
-              
-              window.scrollTo(0, 0);
-              await new Promise(resolve => setTimeout(resolve, 1000));
+              // Wait for dynamic content with random variation
+              await new Promise(resolve => setTimeout(resolve, 4000 + Math.random() * 3000));
+            },
+            
+            // Enhanced browser options
+            extraHTTPHeaders: {
+              'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9',
+              'Accept-Language': 'en-CA,en-US;q=0.9,en;q=0.8',
+              'Accept-Encoding': 'gzip, deflate, br',
+              'Cache-Control': 'no-cache',
+              'Pragma': 'no-cache',
+              'Sec-Fetch-Dest': 'document',
+              'Sec-Fetch-Mode': 'navigate',
+              'Sec-Fetch-Site': 'none',
+              'Sec-Fetch-User': '?1',
+              'Upgrade-Insecure-Requests': '1',
+              'DNT': '1',
+              'Connection': 'keep-alive'
             }
           });
           
           const $ = cheerio.load(html);
+          
+          // Check if we got blocked by Incapsula
+          if (html.includes('Incapsula') || html.includes('_Incapsula_Resource') || $('iframe[id="main-iframe"]').length > 0) {
+            logger.warn(`${this.name}: Detected Incapsula protection on page ${page}`);
+            // Wait longer and retry once
+            await this.randomDelay(10000, 15000);
+            continue;
+          }
           
           // Enhanced selector detection
           const listings = await this.parseListingsPageEnhanced($);
@@ -116,8 +211,8 @@ class AutoTraderScraper extends BaseScraper {
           allListings.push(...listings);
           logger.info(`${this.name}: Found ${listings.length} listings on page ${page}`);
           
-          // Longer delay between pages to avoid detection
-          await this.randomDelay(5000, 8000);
+          // Much longer delay between pages to avoid detection
+          await this.randomDelay(8000, 12000);
         } catch (pageError) {
           logger.error(`${this.name}: Failed to scrape page ${page}:`, pageError.message);
           if (page === 1) {

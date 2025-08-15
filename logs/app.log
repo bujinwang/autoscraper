@@ -4752,3 +4752,195 @@
 {"level":"info","message":"AutoTrader: Completed scrape. Found 130 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:08:33"}
 {"level":"info","message":"AutoTrader completed: 130 listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:08:33"}
 {"level":"info","message":"Kijiji: Found 46 listings on page 5","service":"used-car-aggregator","timestamp":"2025-08-14 09:08:34"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Scheduled scraping disabled","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Starting scraping process...","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Initializing car aggregator...","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Initializing headless browser for AutoTrader. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Initializing headless browser for Kijiji. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Initializing headless browser for FacebookMarketplace. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:52"}
+{"level":"info","message":"Browser initialized successfully for Kijiji. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Browser initialized successfully for FacebookMarketplace. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Browser initialized successfully for AutoTrader. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Car aggregator initialized successfully","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Starting aggregation process with params:","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Starting scrape for AutoTrader","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"AutoTrader: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Starting scrape for Kijiji","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Kijiji: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"Starting scrape for FacebookMarketplace","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"FacebookMarketplace: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 09:53:53"}
+{"level":"info","message":"FacebookMarketplace: Found 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:09"}
+{"level":"info","message":"FacebookMarketplace: Completed scrape. Found 0 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:09"}
+{"level":"info","message":"FacebookMarketplace completed: 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:09"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 1","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:10"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 1","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:13"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 2","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:27"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 2","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:30"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 3","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:44"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 3","service":"used-car-aggregator","timestamp":"2025-08-14 09:54:46"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 4","service":"used-car-aggregator","timestamp":"2025-08-14 09:55:02"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 4","service":"used-car-aggregator","timestamp":"2025-08-14 09:55:06"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 5","service":"used-car-aggregator","timestamp":"2025-08-14 09:55:19"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 5","service":"used-car-aggregator","timestamp":"2025-08-14 09:55:23"}
+{"level":"info","message":"AutoTrader: Completed scrape. Found 130 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:55:29"}
+{"level":"info","message":"AutoTrader completed: 130 listings","service":"used-car-aggregator","timestamp":"2025-08-14 09:55:29"}
+{"level":"info","message":"Loaded 146 working proxies from file","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Scheduled scraping disabled","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Starting scraping process...","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Initializing car aggregator...","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Initializing headless browser for AutoTrader. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Initializing headless browser for Kijiji. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Initializing headless browser for FacebookMarketplace. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 10:02:59"}
+{"level":"info","message":"Browser initialized successfully for Kijiji. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Browser initialized successfully for FacebookMarketplace. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Browser initialized successfully for AutoTrader. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Car aggregator initialized successfully","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Starting aggregation process with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Starting scrape for AutoTrader","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"AutoTrader: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Starting scrape for Kijiji","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Kijiji: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Starting scrape for FacebookMarketplace","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"FacebookMarketplace: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:00"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 1","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:22"}
+{"level":"info","message":"FacebookMarketplace: Found 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:23"}
+{"level":"info","message":"FacebookMarketplace: Completed scrape. Found 0 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:23"}
+{"level":"info","message":"FacebookMarketplace completed: 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:23"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 2","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:43"}
+{"level":"warn","message":"AutoTrader: Detected Incapsula protection on page 1","service":"used-car-aggregator","timestamp":"2025-08-14 10:03:49"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 3","service":"used-car-aggregator","timestamp":"2025-08-14 10:04:02"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 4","service":"used-car-aggregator","timestamp":"2025-08-14 10:04:21"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 5","service":"used-car-aggregator","timestamp":"2025-08-14 10:04:42"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 2","service":"used-car-aggregator","timestamp":"2025-08-14 10:04:59"}
+{"level":"info","message":"Loaded 146 working proxies from file","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Scheduled scraping disabled","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Starting scraping process...","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Initializing car aggregator...","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Initializing headless browser for AutoTrader. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Initializing headless browser for Kijiji. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Initializing headless browser for FacebookMarketplace. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:43"}
+{"level":"info","message":"Browser initialized successfully for AutoTrader. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Browser initialized successfully for FacebookMarketplace. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Browser initialized successfully for Kijiji. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Car aggregator initialized successfully","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Starting aggregation process with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Starting scrape for AutoTrader","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"AutoTrader: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Starting scrape for Kijiji","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Kijiji: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"Starting scrape for FacebookMarketplace","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"FacebookMarketplace: Starting scrape with params:","service":"used-car-aggregator","timestamp":"2025-08-14 10:13:44"}
+{"level":"info","message":"FacebookMarketplace: Found 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:02"}
+{"level":"info","message":"FacebookMarketplace: Completed scrape. Found 0 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:02"}
+{"level":"info","message":"FacebookMarketplace completed: 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:02"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 1","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:04"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 2","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:24"}
+{"level":"warn","message":"AutoTrader: Detected Incapsula protection on page 1","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:40"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 3","service":"used-car-aggregator","timestamp":"2025-08-14 10:14:45"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 4","service":"used-car-aggregator","timestamp":"2025-08-14 10:15:10"}
+{"level":"info","message":"Kijiji: Found 46 listings on page 5","service":"used-car-aggregator","timestamp":"2025-08-14 10:15:34"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 2","service":"used-car-aggregator","timestamp":"2025-08-14 10:15:39"}
+{"level":"info","message":"AutoTrader: Found 26 listings on page 3","service":"used-car-aggregator","timestamp":"2025-08-14 10:16:30"}
+{"level":"info","message":"AutoTrader: Completed scrape. Found 52 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:16:39"}
+{"level":"info","message":"AutoTrader completed: 52 listings","service":"used-car-aggregator","timestamp":"2025-08-14 10:16:39"}
+{"level":"warn","message":"Kijiji: Navigation timeout for https://www.kijiji.ca/v-cars-trucks/oshawa-durham-region/2024-kia-seltos-sx-turbo-awd-w-brown-interior/m11153324, trying with domcontentloaded","service":"used-car-aggregator","timestamp":"2025-08-14 11:38:35"}
+{"level":"info","message":"Kijiji: Completed scrape. Found 230 total listings","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Kijiji completed: 230 listings","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Collected 282 listings from all sources","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Processing and deduplicating listings...","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"49/282 listings passed validation","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Removed 15 duplicate listings","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Aggregation complete: 34 unique listings (248 duplicates removed)","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Scraping completed in 8176423ms: 34 new, 0 updated, 0 errors","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Cleaning up aggregator...","service":"used-car-aggregator","timestamp":"2025-08-14 12:29:59"}
+{"level":"info","message":"Aggregator cleanup completed","service":"used-car-aggregator","timestamp":"2025-08-14 12:30:00"}
+{"level":"info","message":"Loaded 146 working proxies from file","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Scheduled scraping disabled","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Connecting to MongoDB...","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Starting scraping process...","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Initializing car aggregator...","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Initializing headless browser for AutoTrader. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Initializing headless browser for Kijiji. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Initializing headless browser for FacebookMarketplace. Headless mode: new","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Using system Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Connected to MongoDB successfully","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:51"}
+{"level":"info","message":"Browser initialized successfully for AutoTrader. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Browser initialized successfully for FacebookMarketplace. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Browser initialized successfully for Kijiji. Executable path: undefined","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Car aggregator initialized successfully","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Starting parallel aggregation process with params:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Starting parallel scrape for autotrader","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"warn","message":"AutoTrader: Attempt 1 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"warn","message":"AutoTrader: Attempt 1 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"warn","message":"AutoTrader: Attempt 1 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Starting parallel scrape for kijiji","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"warn","message":"Kijiji: Attempt 1 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"warn","message":"Kijiji: Attempt 1 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"info","message":"Starting parallel scrape for facebook","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:52"}
+{"level":"warn","message":"AutoTrader: Attempt 2 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:54"}
+{"level":"warn","message":"AutoTrader: Attempt 2 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:54"}
+{"level":"warn","message":"AutoTrader: Attempt 2 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:54"}
+{"level":"warn","message":"Kijiji: Attempt 2 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:54"}
+{"level":"warn","message":"Kijiji: Attempt 2 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:54"}
+{"level":"warn","message":"AutoTrader: Attempt 3 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"Kijiji: Attempt 1 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"AutoTrader: Attempt 3 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 1 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"AutoTrader: Attempt 3 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 1 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"info","message":"autotrader parallel scrape completed: 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"Kijiji: Attempt 3 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"Kijiji: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 1 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"Kijiji: Attempt 3 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"Kijiji: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"warn","message":"Kijiji: Attempt 2 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:00"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 2 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:00"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 2 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:00"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 2 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:00"}
+{"level":"warn","message":"Kijiji: Attempt 3 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"Kijiji: Failed to scrape page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"kijiji parallel scrape completed: 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 3 failed for page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 3 failed for page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"warn","message":"FacebookMarketplace: Attempt 3 failed for page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"facebook parallel scrape completed: 0 listings","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Collected 0 listings from all sources in 12.01s","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Processing and deduplicating listings...","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"0/0 listings passed validation","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Removed 0 duplicate listings","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Aggregation complete: 0 unique listings (0 duplicates removed)","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Scraping completed in 13054ms: 0 new, 0 updated, 0 errors","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Cleaning up aggregator...","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"info","message":"Aggregator cleanup completed","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}

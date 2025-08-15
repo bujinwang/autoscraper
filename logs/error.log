@@ -122,3 +122,18 @@
 {"level":"error","message":"Failed to create proxy agent for socks5://proxy2:port2:","service":"used-car-aggregator","timestamp":"2025-08-13 21:39:27"}
 {"level":"error","message":"AutoTrader: Scrape failed:","service":"used-car-aggregator","timestamp":"2025-08-13 21:41:13"}
 {"level":"error","message":"AutoTrader scraping failed:","service":"used-car-aggregator","timestamp":"2025-08-13 21:41:13"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 13:54:43"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 13:54:43"}
+{"level":"error","message":"Kijiji: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 13:54:43"}
+{"level":"error","message":"Kijiji: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 13:54:43"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 13:54:43"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 13:54:49"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"AutoTrader: Failed to scrape page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"Kijiji: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"Kijiji: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:18:58"}
+{"level":"error","message":"Kijiji: Failed to scrape page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 1:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 2:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}
+{"level":"error","message":"FacebookMarketplace: Failed to scrape page 3:","service":"used-car-aggregator","timestamp":"2025-08-14 17:19:04"}

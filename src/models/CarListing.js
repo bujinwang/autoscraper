@@ -309,10 +309,6 @@ carListingSchema.pre('save', function(next) {
   this.lastChecked = new Date();
   
   // Generate uniqueId if not present
-  if (!this.uniqueId) {
-    const data = `${this.source}-${this.title}-${this.price}-${this.year}`;
-    this.uniqueId = Buffer.from(data).toString('base64').slice(0, 16);
-  }
   
   next();
 });
